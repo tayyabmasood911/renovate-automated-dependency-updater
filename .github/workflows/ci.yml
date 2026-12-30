@@ -39,7 +39,7 @@ jobs:
                   json.load(fh)
               print(f'[OK] {f}')
           "
-          npx --yes renovate-config-validator --strict renovate.json
+          npx --yes --package renovate renovate-config-validator --strict renovate.json
 
       - name: Run Unit Tests
         run: python3 -m pytest -v

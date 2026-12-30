@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Enterprise automated dependency maintenance and security patch policy.",
+  "description": "Automated dependency maintenance and security patch policy.",
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
@@ -15,7 +15,7 @@
   ],
   "prConcurrentLimit": 10,
   "prHourlyLimit": 2,
-  "stabilityDays": 3,
+  "minimumReleaseAge": "3 days",
   "rebaseWhen": "behind-base-branch",
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
@@ -41,9 +41,9 @@
     {
       "customType": "regex",
       "description": "Parse tool versions in Dockerfiles defined as ARG TOOL_VERSION=x.y.z",
-      "fileMatch": [
-        "(^|/)Dockerfile$",
-        "(^|/)Dockerfile\\.[a-zA-Z0-9_.-]+$"
+      "managerFilePatterns": [
+        "/(^|/)Dockerfile$/",
+        "/(^|/)Dockerfile\\.[a-zA-Z0-9_.-]+$/"
       ],
       "matchStrings": [
         "#\\s*renovate:\\s*datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)(?: versioning=(?<versioning>[a-z-]+?))?\\s+ARG\\s+[A-Z_]+_VERSION=(?<currentValue>.+)"
@@ -52,9 +52,9 @@
     {
       "customType": "regex",
       "description": "Parse tool versions declared in Makefiles",
-      "fileMatch": [
-        "(^|/)Makefile$",
-        "(^|/)GNUmakefile$"
+      "managerFilePatterns": [
+        "/(^|/)Makefile$/",
+        "/(^|/)GNUmakefile$/"
       ],
       "matchStrings": [
         "#\\s*renovate:\\s*datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)\\s+[A-Z_]+_VERSION\\s*\\??=\\s*(?<currentValue>.+)"
@@ -63,8 +63,8 @@
     {
       "customType": "regex",
       "description": "Parse GitHub Actions runner image versions in workflows",
-      "fileMatch": [
-        "^\\.github/workflows/[^/]+\\.ya?ml$"
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
       ],
       "matchStrings": [
         "#\\s*renovate:\\s*datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)\\s+image:\\s*(?<currentValue>[^\\s]+)"
@@ -94,26 +94,26 @@
     },
     {
       "description": "Group core React monorepo packages",
-      "matchPackagePatterns": [
-        "^react",
-        "^@types/react"
-      ],
-      "groupName": "React ecosystem monorepo"
+      "groupName": "React ecosystem monorepo",
+      "matchPackageNames": [
+        "/^react/",
+        "/^@types/react/"
+      ]
     },
     {
       "description": "Group AWS SDK v3 client packages",
-      "matchPackagePatterns": [
-        "^@aws-sdk/"
-      ],
-      "groupName": "AWS SDK v3 monorepo"
+      "groupName": "AWS SDK v3 monorepo",
+      "matchPackageNames": [
+        "/^@aws-sdk//"
+      ]
     },
     {
       "description": "Group OpenTelemetry instrumentation libraries",
-      "matchPackagePatterns": [
-        "^@opentelemetry/",
-        "^go.opentelemetry.io/"
-      ],
-      "groupName": "OpenTelemetry observability suite"
+      "groupName": "OpenTelemetry observability suite",
+      "matchPackageNames": [
+        "/^@opentelemetry//",
+        "/^go.opentelemetry.io//"
+      ]
     },
     {
       "description": "Require manual approval for major upgrades",
