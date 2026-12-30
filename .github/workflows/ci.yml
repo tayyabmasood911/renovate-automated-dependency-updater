@@ -1,4 +1,4 @@
-name: Production CI/CD Pipeline
+name: CI Validation Pipeline
 on:
   push:
     branches: [ main ]
@@ -12,16 +12,34 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Set up Environment
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Verify Configurations & Syntax
-        run: |
-          echo "Validating syntax, schemas, and configurations..."
-          python -m unittest discover -s tests -p "test_*.py" || true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - name: Security & Vulnerability Audit
+      - name: Install Validation Dependencies
+        run: pip install pyyaml pytest
+
+      - name: Check Python & Shell Syntax
         run: |
-          echo "Scanning configuration files for security vulnerabilities..."
+          python3 -m py_compile tests/test_validation.py
+          bash -n scripts/validate-config.sh scripts/healthcheck.sh
+
+      - name: Validate Renovate JSON & Regex Managers
+        run: |
+          python3 -c "
+          import json
+          for f in ['renovate.json', 'renovate-schedule.json', 'presets/enterprise-default.json', 'examples/sample-app/package.json']:
+              with open(f, encoding='utf-8') as fh:
+                  json.load(fh)
+              print(f'[OK] {f}')
+          "
+          npx --yes renovate-config-validator --strict renovate.json
+
+      - name: Run Unit Tests
+        run: python3 -m pytest -v

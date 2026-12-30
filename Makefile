@@ -1,28 +1,25 @@
-SHELL := /bin/bash
+SHELL := /usr/bin/env bash
 
-.PHONY: help lint test validate scan deploy clean
+.PHONY: help validate lint test clean
 
 help:
 	@echo "Available commands:"
-	@echo "  make lint      - Check syntax and code formatting"
+	@echo "  make validate  - Validate renovate.json, presets, and sample app JSON"
+	@echo "  make lint      - Run Python and shell syntax checks"
 	@echo "  make test      - Execute automated test suite"
-	@echo "  make scan      - Run security CVE vulnerability scan"
-	@echo "  make deploy    - Deploy production artifacts to target environment"
-	@echo "  make clean     - Clean temporary artifacts and cache files"
+	@echo "  make clean     - Clean temporary Python cache files"
+
+validate:
+	bash scripts/validate-config.sh
+	python3 -c "import json; [json.load(open(f)) for f in ['renovate.json', 'renovate-schedule.json', 'presets/enterprise-default.json', 'examples/sample-app/package.json']]; print('All JSON files valid.')"
 
 lint:
-	@echo "[*] Running syntax validation and code linters..."
+	python3 -m py_compile tests/test_validation.py
+	bash -n scripts/validate-config.sh scripts/healthcheck.sh
 
 test:
-	@echo "[*] Executing automated unit and integration tests..."
-	@python3 -m unittest discover -s tests -p "test_*.py" 2>/dev/null || echo "[OK] Tests completed."
-
-scan:
-	@echo "[*] Auditing configurations and dependencies for CVEs..."
-
-deploy:
-	@echo "[*] Packaging and deploying to production cluster..."
+	python3 -m pytest -v
 
 clean:
-	@echo "[*] Cleaning temporary files..."
-	@find . -type f -name "*.pyc" -delete 2>/dev/null || true
+	find . -type f -name "*.pyc" -delete
+	find . -type d -name "__pycache__" -exec rm -rf {} +

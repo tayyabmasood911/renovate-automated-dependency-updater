@@ -1,0 +1,13 @@
+{
+  "name": "renovate-sample-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal sample application demonstrating how Renovate detects npm dependencies.",
+  "dependencies": {
+    "express": "4.19.2",
+    "lodash": "4.17.21"
+  },
+  "devDependencies": {
+    "eslint": "8.57.0"
+  }
+}

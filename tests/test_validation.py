@@ -15,6 +15,8 @@ class TestRenovateConfiguration(unittest.TestCase):
             ".gitattributes",
             "renovate.json",
             "presets/enterprise-default.json",
+            "examples/sample-app/package.json",
+            "examples/sample-app/Dockerfile",
             "scripts/validate-config.sh",
             "scripts/healthcheck.sh",
             "docs/architecture.svg"

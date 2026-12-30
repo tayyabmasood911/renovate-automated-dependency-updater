@@ -6,7 +6,7 @@
 [![Renovate](https://img.shields.io/badge/Renovate-Enterprise%20Ready-brightgreen.svg)](https://docs.renovatebot.com)
 [![Automerge](https://img.shields.io/badge/Automerge-Branch%20Protected-blue.svg)](#)
 
-An enterprise-grade Renovate Bot configuration suite engineered for automated software dependency hygiene, vulnerability patch fast-tracking, regex-based custom tool management, semantic commit adherence, and safe automerging.
+A Renovate Bot configuration suite for automated dependency updates, security patch rules, regex-based custom tool managers, semantic commits, and automerge configuration. See [`examples/sample-app/`](examples/sample-app/) for a minimal `package.json` + `Dockerfile` example.
 
 ---
 
